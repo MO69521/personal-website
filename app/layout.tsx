@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.includes("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
-  const title = "MO — Creative Developer";
-  const description = "独立创意开发者，为品牌与产品打造有性格的数字体验。";
+  const title = "CHEN MO — 陈蓝翔";
+  const description = "视觉设计师陈蓝翔，以 CHEN MO 之名进行品牌、视觉与数字设计实践。";
 
   return {
     title,
