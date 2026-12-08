@@ -1,122 +1,93 @@
-"use client";
-
-import { useEffect, useState } from "react";
-
-const projects = [
-  { id: "01", title: "BLUE HOUR", category: "品牌视觉 · 2026", className: "project-blue" },
-  { id: "02", title: "OBJECT / 07", category: "编辑设计 · 2025", className: "project-silver" },
-  { id: "03", title: "TIDAL TYPE", category: "数字体验 · 2025", className: "project-cyan" },
-];
+import Image from "next/image";
+import Link from "next/link";
+import { LabPreview } from "@/components/LabPreview";
+import { WorkCard } from "@/components/WorkCard";
+import { profile } from "@/content/profile";
+import { featuredWorks, works } from "@/content/works";
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [time, setTime] = useState("");
-
-  useEffect(() => {
-    const update = () => setTime(new Intl.DateTimeFormat("zh-CN", {
-      hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Shanghai",
-    }).format(new Date()));
-    update();
-    const timer = window.setInterval(update, 30_000);
-    return () => window.clearInterval(timer);
-  }, []);
-
   return (
-    <main id="top">
-      <header className="site-header">
-        <a href="#top" className="wordmark" aria-label="CHEN MO 首页">CHEN MO<sup>®</sup></a>
-        <div className="header-meta">独立视觉设计师<br />上海 · {time}</div>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>
-          {menuOpen ? "关闭" : "导航"}<span>{menuOpen ? "×" : "+"}</span>
-        </button>
-      </header>
-
-      <aside className={`menu-drawer ${menuOpen ? "open" : ""}`} aria-hidden={!menuOpen}>
-        <nav>
-          <a href="#work" onClick={() => setMenuOpen(false)}><span>01</span>作品</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}><span>02</span>关于</a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}><span>03</span>联系</a>
-        </nav>
-        <p>CHEN MO / 陈蓝翔<br />Visual Designer</p>
-      </aside>
-
-      <section className="hero">
-        <div className="hero-label">PORTFOLIO / 2026</div>
-        <div className="hero-name">
-          <span>CHEN</span>
-          <span>MO</span>
+    <>
+      <section className="home-hero" aria-labelledby="hero-title">
+        <div className="hero-text">
+          <h1 id="hero-title">{profile.name}</h1>
+          <p className="hero-role">{profile.role}</p>
+          <p className="hero-lead">{profile.tagline}</p>
+          <div className="hero-actions">
+            <Link className="pill pill-primary" href="/work">看作品</Link>
+            <Link className="pill pill-soft" href="/about">关于我</Link>
+          </div>
         </div>
-        <div className="hero-info">
-          <p className="cn-name">陈蓝翔</p>
-          <p>以视觉系统、品牌设计与数字体验，<br />建立清晰而持久的品牌表达。</p>
-        </div>
-        <div className="blue-object" aria-hidden="true">
-          <div className="blue-object-core" />
-          <span>CM</span>
-        </div>
-        <a href="#work" className="scroll-hint">SCROLL TO VIEW <span>↓</span></a>
-      </section>
-
-      <section className="statement" id="about">
-        <div className="section-no">01 / ABOUT</div>
-        <p className="statement-lead">
-          我是陈蓝翔，以 <em>CHEN MO</em> 的名字进行设计实践。
-        </p>
-        <div className="statement-detail">
-          <p>关注品牌在不同媒介中的一致性，也在意每个细节传递出的情绪。我的工作横跨视觉识别、编辑设计与数字界面。</p>
-          <div className="capabilities"><span>视觉识别</span><span>品牌策略</span><span>数字设计</span><span>艺术指导</span></div>
-        </div>
-      </section>
-
-      <section className="work-section" id="work">
-        <div className="work-intro">
-          <div className="section-no">02 / SELECTED WORK</div>
-          <h2>精选项目</h2>
-          <span>2024 — 2026</span>
-        </div>
-        <div className="projects">
-          {projects.map((project) => (
-            <a href="#contact" className="project" key={project.id}>
-              <div className={`project-visual ${project.className}`}>
-                <span className="project-mark">{project.id}</span>
-                <div className="art-circle" />
-                <div className="art-type">CM</div>
-              </div>
-              <div className="project-caption">
-                <h3>{project.title}</h3>
-                <span>{project.category}</span>
-                <b>↗</b>
-              </div>
-            </a>
+        <dl className="hero-facts">
+          {profile.facts.map((fact) => (
+            <div key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
           ))}
+        </dl>
+        <figure className="hero-portrait">
+          <div className="portrait-frame">
+            <Image src={profile.portrait} alt={profile.portraitAlt} fill unoptimized priority sizes="(max-width: 760px) 100vw, 34vw" />
+          </div>
+          <figcaption><b>现在</b>{profile.now}</figcaption>
+        </figure>
+      </section>
+
+      <section className="home-intro section" aria-labelledby="intro-title">
+        <h2 id="intro-title" data-warp>个人简介</h2>
+        <div className="intro-body" data-warp>
+          <p className="intro-lead">{profile.intro}</p>
+          <Link className="text-link" href="/about">更多关于我</Link>
+        </div>
+        <ul className="strengths">
+          {profile.strengths.map((s) => (
+            <li key={s.title} data-warp>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="section" aria-labelledby="featured-title">
+        <div className="section-head" data-warp>
+          <h2 id="featured-title">作品推荐</h2>
+          <Link className="text-link" href="/work">全部 {works.length} 个作品</Link>
+        </div>
+        <div className="featured-grid">
+          {featuredWorks.map((work) => <WorkCard key={work.slug} work={work} />)}
         </div>
       </section>
 
-      <section className="approach">
-        <div className="section-no">03 / APPROACH</div>
-        <div className="approach-grid">
-          <p>好的设计不是装饰，<br />而是一套准确的秩序。</p>
-          <ol>
-            <li><span>01</span><b>理解</b><small>从品牌目标与真实语境出发</small></li>
-            <li><span>02</span><b>构建</b><small>把策略转化成可延展的视觉系统</small></li>
-            <li><span>03</span><b>落地</b><small>让每个接触点保持一致与清晰</small></li>
-          </ol>
+      <section className="section" aria-labelledby="career-title">
+        <div className="section-head" data-warp>
+          <h2 id="career-title">工作经历</h2>
+          <Link className="text-link" href="/about#career">详细经历</Link>
         </div>
+        <ol className="timeline" data-warp>
+          {profile.experience.map((e, i) => (
+            <li key={e.company} className={i === 0 ? "is-now" : undefined}>
+              <span className="timeline-dot" aria-hidden="true" />
+              <p className="timeline-when">{e.period}</p>
+              <h3>{e.company}</h3>
+              <p className="timeline-role">{e.role}</p>
+              <p className="timeline-summary">{e.summary}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <footer id="contact">
-        <div className="footer-top">
-          <span>04 / CONTACT</span>
-          <span>接受 2026 年新项目</span>
+      <section className="section" aria-labelledby="lab-title">
+        <div className="section-head" data-warp>
+          <div>
+            <h2 id="lab-title">小实验</h2>
+            <p>工作之外用代码做的交互小样，每一个都能直接点。</p>
+          </div>
+          <Link className="text-link" href="/lab">去玩一下</Link>
         </div>
-        <p>一起创造<br /><strong>清晰而难忘</strong><br />的设计。</p>
-        <a href="mailto:hello@example.com" className="email-link">HELLO@EXAMPLE.COM <span>↗</span></a>
-        <div className="footer-bottom">
-          <span>CHEN MO / 陈蓝翔</span>
-          <span>© 2026 ALL RIGHTS RESERVED</span>
-          <a href="#top">TOP ↑</a>
-        </div>
-      </footer>
-    </main>
+        <LabPreview />
+      </section>
+    </>
   );
 }

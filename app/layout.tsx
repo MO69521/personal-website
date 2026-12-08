@@ -1,28 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Unbounded } from "next/font/google";
 import { headers } from "next/headers";
+import { Aurora } from "@/components/Aurora";
+import { ScrollWarp } from "@/components/ScrollWarp";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const display = Unbounded({ variable: "--font-display", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.includes("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
-  const title = "CHEN MO — 陈蓝翔";
-  const description = "视觉设计师陈蓝翔，以 CHEN MO 之名进行品牌、视觉与数字设计实践。";
+  const title = "陈蓝翔 — UI/UX 设计师";
+  const description = "陈蓝翔，UI/UX 设计师，7 年界面设计经验，做过教育、汽车、AI 工具和阅读 App。这里有作品、经历和几个能直接点的交互小实验。";
 
   return {
-    title,
+    title: { default: title, template: "%s — 陈蓝翔" },
     description,
     icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
     openGraph: { title, description, type: "website", images: [{ url: `${origin}/og.png`, width: 1200, height: 630 }] },
@@ -30,17 +26,15 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="zh-CN">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className={display.variable} id="top">
+        <Aurora />
+        <SiteHeader />
+        <main>{children}</main>
+        <SiteFooter />
+        <ScrollWarp />
       </body>
     </html>
   );
